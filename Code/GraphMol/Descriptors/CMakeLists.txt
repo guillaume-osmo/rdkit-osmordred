@@ -16,8 +16,8 @@ if(RDK_BUILD_OSMORDRED_SUPPORT)
   # Include smarts291 folder for Abraham SMARTS-based features
   include_directories(${CMAKE_CURRENT_SOURCE_DIR}/smarts291)
   
-  set(OSMORDRED_HDRS Osmordred.h)
-  set(OSMORDRED_SOURCES Osmordred.cpp)
+  set(OSMORDRED_HDRS Osmordred.h Osmordred3D.h Osmordred2DExt.h)
+  set(OSMORDRED_SOURCES Osmordred.cpp Osmordred3D.cpp Osmordred2DExt.cpp)
   
   set(RDKIT217_HDRS rdkit217/RDKit217Descriptors.h)
   set(RDKIT217_SOURCES rdkit217/RDKit217Descriptors.cpp)

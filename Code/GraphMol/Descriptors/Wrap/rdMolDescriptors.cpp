@@ -19,6 +19,8 @@
 
 #include <GraphMol/Descriptors/MolDescriptors.h>
 #include <GraphMol/Descriptors/Osmordred.h>
+#include <GraphMol/Descriptors/Osmordred3D.h>
+#include <GraphMol/Descriptors/Osmordred2DExt.h>
 #include <GraphMol/Descriptors/smarts291/SMARTS291.h>
 #include <GraphMol/Descriptors/rdkit217/RDKit217Descriptors.h>
 #include <GraphMol/Descriptors/AtomFeat.h>
@@ -2250,6 +2252,30 @@ BOOST_PYTHON_MODULE(rdMolDescriptors) {
         "BATCH: Compute Osmordred descriptors from mol objects.\n"
         "Accepts list of RDKit Mol objects (can contain None). Returns NaN row for invalid/failed.\n");
 
+    // ---- Osmordred v4: extra 2D (topological) block ------------------------
+    python::def("CalcOsmordred2DExt",
+        RDKit::Descriptors::Osmordred2DExt::calcOsmordred2DExt,
+        (python::arg("mol")),
+        "310 topological descriptors Osmordred v3 does not implement: nCIR (connected\n"
+        "circuits, not SSSR), Narumi GNar/SNar/HNar, augmented edge-adjacency SM/Eig for\n"
+        "the (bo) and (ed) weightings, Burden SpMax/SpMin 1-8 x 6 weightings, CATS2D.\n"
+        "No conformer required.\n");
+    python::def("GetOsmordred2DExtDescriptorNames",
+        RDKit::Descriptors::Osmordred2DExt::getOsmordred2DExtDescriptorNames,
+        "Names, in the order CalcOsmordred2DExt returns values.\n");
+    // ---- Osmordred v4: 3D (conformer-dependent) block ----------------------
+    python::def("CalcOsmordred3D", RDKit::Descriptors::Osmordred3D::calcOsmordred3D,
+        (python::arg("mol"), python::arg("confId") = -1),
+        "504 conformer-dependent descriptors (CPSA, GRAV, GEOM, CATS3D, MAT3D, AP3D,\n"
+        "GDIST). The molecule must carry explicit hydrogens and at least one conformer;\n"
+        "without one an all-NaN vector is returned.\n");
+    python::def("CalcOsmordred3DConfAverage",
+        RDKit::Descriptors::Osmordred3D::calcOsmordred3DConfAverage,
+        (python::arg("mol")),
+        "CalcOsmordred3D averaged over every conformer of the molecule.\n");
+    python::def("GetOsmordred3DDescriptorNames",
+        RDKit::Descriptors::Osmordred3D::getOsmordred3DDescriptorNames,
+        "Names, in the order CalcOsmordred3D returns values.\n");
     python::def("GetOsmordredDescriptorNames", RDKit::Descriptors::Osmordred::getOsmordredDescriptorNames,
         "Get descriptor names in the same order as CalcOsmordred returns values.\n"
         "Returns a list of strings where multi-value descriptors have suffixes like '_1', '_2', etc.\n");
