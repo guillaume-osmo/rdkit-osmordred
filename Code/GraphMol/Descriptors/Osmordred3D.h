@@ -15,7 +15,7 @@
 //! and a *separate* public entry point so the 2D/3D split is explicit at the API
 //! level — `calcOsmordred()` never needs coordinates, `calcOsmordred3D()` always does.
 //!
-//! Families implemented (524 descriptors):
+//! Families implemented (593 descriptors):
 //!
 //! | family | n   | notes                                                            |
 //! |--------|-----|------------------------------------------------------------------|
@@ -120,7 +120,7 @@ RDKIT_DESCRIPTORS_EXPORT std::vector<double> calcGeomDistProfile(
 RDKIT_DESCRIPTORS_EXPORT std::vector<double> calcRandicProfile(const ROMol &mol,
                                                                int confId = -1);
 
-//! \brief All 524 3D descriptors, in the order of getOsmordred3DDescriptorNames().
+//! \brief All 593 3D descriptors, in the order of getOsmordred3DDescriptorNames().
 //!
 //! `mol` must carry explicit hydrogens and at least one conformer. Families
 //! defined on the hydrogen-suppressed graph build it internally from the same

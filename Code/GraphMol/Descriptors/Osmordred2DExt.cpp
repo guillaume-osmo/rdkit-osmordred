@@ -608,8 +608,8 @@ std::vector<double> calcCATS2D(const ROMol &mol) {
 //   * Barysz takes the MINIMUM-SUM path among tied SHORTEST paths.
 //   * The polarizability weighting is the 1978 tabulation, not the 1994 one.
 //
-// Python reference implementation and its validation harness:
-// src/sandbox/guillaume/osmordred_ext/matrix2d_v2.py.
+// Each of these was established against a Python reference implementation and its
+// validation harness before being ported here.
 // --------------------------------------------------------------------------
 
 //! 1978 atomic polarizabilities. Distinct from osmoPolarizability(), which carries the
