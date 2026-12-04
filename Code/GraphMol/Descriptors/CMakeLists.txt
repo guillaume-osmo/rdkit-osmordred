@@ -11,7 +11,7 @@ if(RDK_BUILD_OSMORDRED_SUPPORT)
  endif(NOT RDK_HAS_EIGEN)
 
  message("-- adding OSMORDRED Descriptors")
- set(OSMORDRED_HDRS Osmordred.h Osmordred2DExt.h)
+ set(OSMORDRED_HDRS Osmordred.h Osmordred2DExt.h Osmordred3D.h)
  # RDKit's 217 Python descriptors (Descriptors._descList) ported to C++, a separate function
  set(RDKIT217_HDRS rdkit217/RDKit217Descriptors.h)
  # dmpnn-cpp-fp16 input featurizer (graph + 228-value molecule block); needs MMFF typing
@@ -24,6 +24,7 @@ if(RDK_BUILD_OSMORDRED_SUPPORT)
               OsmordredTopologicalConnectivityShape.cpp
               OsmordredMatrixAutocorrEStateFragments.cpp
               Osmordred2DExt.cpp
+              Osmordred3D.cpp
               rdkit217/RDKit217Descriptors.cpp
               dmpnn/DmpnnFeaturizer.cpp)
 

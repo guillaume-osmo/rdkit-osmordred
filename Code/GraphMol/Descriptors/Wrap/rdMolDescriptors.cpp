@@ -39,6 +39,7 @@
 #ifdef RDK_BUILD_OSMORDRED_SUPPORT
 #include <GraphMol/Descriptors/Osmordred.h>
 #include <GraphMol/Descriptors/Osmordred2DExt.h>
+#include <GraphMol/Descriptors/Osmordred3D.h>
 bool hasOsmordredSupport() { return true; }
 #else
 bool hasOsmordredSupport() { return false; }
@@ -2354,6 +2355,18 @@ BOOST_PYTHON_MODULE(rdMolDescriptors) {
     python::def("GetOsmordred2DExtDescriptorNames",
         RDKit::Descriptors::Osmordred2DExt::getOsmordred2DExtDescriptorNames,
         "Names, in the order CalcOsmordred2DExt returns values.\n");
+    python::def("CalcOsmordred3D", RDKit::Descriptors::Osmordred3D::calcOsmordred3D,
+        (python::arg("mol"), python::arg("confId") = -1),
+        "593 conformer-dependent descriptors (CPSA, GRAV, GEOM, CATS3D, MAT3D, AP3D,\n"
+        "GDIST, WHALES, G(X..Y)). The molecule must carry explicit hydrogens and at least\n"
+        "one conformer; without one an all-NaN vector is returned.\n");
+    python::def("CalcOsmordred3DConfAverage",
+        RDKit::Descriptors::Osmordred3D::calcOsmordred3DConfAverage,
+        (python::arg("mol")),
+        "CalcOsmordred3D averaged over every conformer of the molecule.\n");
+    python::def("GetOsmordred3DDescriptorNames",
+        RDKit::Descriptors::Osmordred3D::getOsmordred3DDescriptorNames,
+        "Names, in the order CalcOsmordred3D returns values.\n");
 
     python::def("GetOsmordredDescriptorNames", RDKit::Descriptors::Osmordred::getOsmordredDescriptorNames,
         "Get descriptor names in the same order as CalcOsmordred returns values.\n"
